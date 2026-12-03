@@ -24,9 +24,8 @@ ORDER BY s.last_name, c.course_code;
 SELECT
     c.course_code,
     c.title,
-    COUNT(e.student_id) AS total_enrolled,
-    COUNT(e.grade) AS graded_count
+    COUNT(e.student_id),
+    COUNT(e.grade)
 FROM courses c
-LEFT JOIN enrollments e ON c.course_id = e.course_id
+JOIN enrollments e ON c.course_id = e.course_id
 GROUP BY c.course_id, c.course_code, c.title
-ORDER BY c.course_code;
